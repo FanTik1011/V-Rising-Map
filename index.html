@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V Rising Vardoran Map</title>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Map controls">
+        <header class="brand">
+          <div>
+            <p class="eyebrow">V Rising</p>
+            <h1>Vardoran</h1>
+          </div>
+          <button id="collapseSidebar" class="icon-button" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">&#9776;</button>
+        </header>
+
+        <div class="search-row">
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Search locations">
+          <button id="clearSearch" class="icon-button" type="button" title="Clear search" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="toolbar">
+          <button id="showAll" type="button">Show All</button>
+          <button id="hideAll" type="button">Hide All</button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Regions</h2>
+            <button id="clearRegion" type="button">All</button>
+          </div>
+          <div id="regions" class="region-list"></div>
+        </section>
+
+        <section class="panel categories-panel">
+          <div class="panel-heading">
+            <h2>Categories</h2>
+            <span id="visibleCount" class="count"></span>
+          </div>
+          <div id="groups" class="groups"></div>
+        </section>
+      </aside>
+
+      <main class="map-wrap">
+        <div class="topbar">
+          <button id="mobileMenu" class="icon-button" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">&#9776;</button>
+          <div id="activeSummary" class="active-summary">Loading map...</div>
+        </div>
+        <div id="map" aria-label="Vardoran interactive map"></div>
+      </main>
+    </div>
+
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="app.js?v=mapgenie-polish-10"></script>
+  </body>
+</html>
