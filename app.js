@@ -387,6 +387,11 @@ function bindControls() {
   });
   els.collapseSidebar.addEventListener("click", toggleSidebar);
   els.mobileMenu.addEventListener("click", toggleSidebar);
+  updateSidebarToggleState();
+  window.addEventListener("resize", () => {
+    updateSidebarToggleState();
+    setTimeout(() => state.map.invalidateSize(), 260);
+  });
 }
 
 function setAllCategories(visible) {
@@ -585,8 +590,22 @@ function toggleSidebar() {
     els.body.classList.toggle("sidebar-open");
   } else {
     els.body.classList.toggle("sidebar-collapsed");
-    setTimeout(() => state.map.invalidateSize(), 210);
   }
+  updateSidebarToggleState();
+  setTimeout(() => state.map.invalidateSize(), 280);
+}
+
+function updateSidebarToggleState() {
+  const mobile = window.matchMedia("(max-width: 860px)").matches;
+  const visible = mobile ? els.body.classList.contains("sidebar-open") : !els.body.classList.contains("sidebar-collapsed");
+  const label = visible ? "Hide panel" : "Show panel";
+  [els.collapseSidebar, els.mobileMenu].forEach((button) => {
+    button.setAttribute("aria-expanded", String(visible));
+    button.setAttribute("title", label);
+    button.setAttribute("aria-label", label);
+  });
+  els.mobileMenu.textContent = visible ? "<" : "\u2630";
+  els.collapseSidebar.textContent = "<";
 }
 
 function categoryColor(category, fallback) {
